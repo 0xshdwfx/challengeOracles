@@ -79,13 +79,19 @@ contract WhitelistOracle {
      */
     function removeOracle(uint256 index) public onlyOwner {
         // validate to ensure the provided index is within bounds
-        if (index < oracles.length) revert IndexOutOfBounds();
+        if (index >= oracles.length) revert IndexOutOfBounds();
+
+        // get the address of the oracle to be removed at the requried index
+        address oracleAddress = address(oracles[index]);
 
         // swap the element at index with the last element
         oracles[index] = oracles[oracles.length - 1];
 
         // remove the last element
         oracles.pop();
+
+        // emit event
+        emit OracleRemoved(oracleAddress);
     }
 
     /**
