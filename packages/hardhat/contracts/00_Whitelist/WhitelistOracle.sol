@@ -61,10 +61,14 @@ contract WhitelistOracle {
      * @param _owner The address that will own the newly created oracle and can update its price
      */
     function addOracle(address _owner) public onlyOwner {
-        SimpleOracle simpleOracle = new SimpleOracle(_owner);
-        oracles.push(simpleOracle);
-
-        emit OracleAdded(msg.sender, _owner);
+        // create a new instance of the SimpleOracle contract
+        SimpleOracle newOracle = new SimpleOracle(_owner);
+        // convert the contract reference to its Ethereum address
+        address oracleAddress = address(newOracle);
+        // add the newly created instance to the array oracles
+        oracles.push(newOracle);
+        // emit the event
+        emit OracleAdded(oracleAddress, _owner);
     }
 
     /**
