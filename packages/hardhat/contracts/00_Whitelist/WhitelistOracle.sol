@@ -2,7 +2,7 @@
 pragma solidity >=0.8.0 <0.9.0;
 
 import "./SimpleOracle.sol";
-import { StatisticsUtils } from "../utils/StatisticsUtils.sol";
+import {StatisticsUtils} from "../utils/StatisticsUtils.sol";
 
 contract WhitelistOracle {
     using StatisticsUtils for uint256[];
@@ -60,7 +60,12 @@ contract WhitelistOracle {
      * @dev Creates a new SimpleOracle instance and adds it to the oracles array.
      * @param _owner The address that will own the newly created oracle and can update its price
      */
-    function addOracle(address _owner) public onlyOwner {}
+    function addOracle(address _owner) public onlyOwner {
+        SimpleOracle simpleOracle = new SimpleOracle(_owner);
+        oracles.push(simpleOracle);
+
+        emit OracleAdded(msg.sender, _owner);
+    }
 
     /**
      * @notice Removes an oracle from the whitelist by its array index (only contract owner)
