@@ -77,7 +77,16 @@ contract WhitelistOracle {
      *      Reverts with IndexOutOfBounds, if the provided index is >= oracles.length.
      * @param index The index of the oracle to remove from the oracles array
      */
-    function removeOracle(uint256 index) public onlyOwner {}
+    function removeOracle(uint256 index) public onlyOwner {
+        // validate to ensure the provided index is within bounds
+        if (index < oracles.length) revert IndexOutOfBounds();
+
+        // swap the element at index with the last element
+        oracles[index] = oracles[oracles.length - 1];
+
+        // remove the last element
+        oracles.pop();
+    }
 
     /**
      * @notice Returns the aggregated price from all active oracles using median calculation
