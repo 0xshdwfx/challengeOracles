@@ -100,7 +100,10 @@ contract WhitelistOracle {
      *      of remaining valid prices. Uses StatisticsUtils for sorting and median calculation.
      * @return The median price from all active oracles
      */
-    function getPrice() public view returns (uint256) {}
+    function getPrice() public view returns (uint256) {
+        // validate to check if oracles exist in the whitelist
+        if (oracles.length == 0) revert NoOraclesAvailable();
+    }
 
     /**
      * @notice Returns the addresses of all oracles that have updated their price within the last STALE_DATA_WINDOW
