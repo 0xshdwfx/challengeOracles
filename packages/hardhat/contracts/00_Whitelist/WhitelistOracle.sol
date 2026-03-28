@@ -103,6 +103,12 @@ contract WhitelistOracle {
     function getPrice() public view returns (uint256) {
         // validate to check if oracles exist in the whitelist
         if (oracles.length == 0) revert NoOraclesAvailable();
+
+        // loop through each oracle
+        for (uint256 i = 0; i < oracles.length; i++) {
+            SimpleOracle currentOracles = oracles[i];
+            currentOracles.getPrice();
+        }
     }
 
     /**
