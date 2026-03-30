@@ -106,8 +106,8 @@ contract WhitelistOracle {
 
         // loop through each oracle
         for (uint256 i = 0; i < oracles.length; i++) {
-            SimpleOracle currentOracles = oracles[i];
-            currentOracles.getPrice();
+            SimpleOracle currentOracle = oracles[i];
+            (uint256 price, uint256 timestamp) = currentOracle.getPrice();
         }
     }
 
