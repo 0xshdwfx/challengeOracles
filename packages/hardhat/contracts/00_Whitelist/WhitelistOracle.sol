@@ -129,6 +129,13 @@ contract WhitelistOracle {
                 index++;
             }
         }
+
+        // sort prices
+        StatisticsUtils.sort(freshPrices);
+        // get median
+        uint256 median = StatisticsUtils.getMedian(freshPrices);
+
+        return median;
     }
 
     /**
