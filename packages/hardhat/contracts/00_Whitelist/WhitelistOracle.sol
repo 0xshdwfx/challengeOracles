@@ -104,10 +104,30 @@ contract WhitelistOracle {
         // validate to check if oracles exist in the whitelist
         if (oracles.length == 0) revert NoOraclesAvailable();
 
-        // loop through each oracle
+        // first pass: count valid oracles and loop through each oracle
+        uint256 validCount = 0;
+        for (uint256 i = 0; i < oracles.length; i++) {
+            SimpleOracle currentOracle = oracles[i];
+            (, uint256 timestamp) = currentOracle.getPrice();
+
+            // filter out stale prices
+            if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
+                validCount++;
+            }
+        }
+
+        // second pass: collect fresh prices into properly sized array
+        uint256[] memory freshPrices = new uint256[](validCount);
+        uint256 index = 0;
+
         for (uint256 i = 0; i < oracles.length; i++) {
             SimpleOracle currentOracle = oracles[i];
             (uint256 price, uint256 timestamp) = currentOracle.getPrice();
+
+            if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
+                freshPrices[index] = price;
+                index++;
+            }
         }
     }
 
