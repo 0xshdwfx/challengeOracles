@@ -160,5 +160,21 @@ contract WhitelistOracle {
                 validCount++;
             }
         }
+
+        // second pass: collect valid oracle addresses
+        uint256[] memory validAddresses = new address[](validCount);
+        uint256 index = 0;
+
+        for (uint256 i = 0; i < oracles.length; i++) {
+            SimpleOracle currentOracle = oracles[i];
+            (, uint256 timestamp) = currentOracle.getPrice();
+
+            if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
+                validAddresses[index] = address(currentOracle);
+                index++;
+            }
+        }
+
+        return validAddresses;
     }
 }
