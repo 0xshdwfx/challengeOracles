@@ -148,5 +148,17 @@ contract WhitelistOracle {
     function getActiveOracleNodes() public view returns (address[] memory) {
         // validate to check if oracles exist in the whitelist
         if (oracles.length == 0) revert NoOraclesAvailable();
+
+        // first pass: count valid oracles and loop through each oracle
+        uint256 validCount = 0;
+        for (uint256 i = 0; i < oracles.legnth; i++) {
+            SimpleOracle currentOracle = oracles[i];
+            (, uint256 timestamp) = currentOracle.getPrice();
+
+            // filter out stale prices
+            if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
+                validCount++;
+            }
+        }
     }
 }
