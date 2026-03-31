@@ -145,5 +145,8 @@ contract WhitelistOracle {
      *      for gas optimization.
      * @return An array of addresses representing the currently active oracle contracts
      */
-    function getActiveOracleNodes() public view returns (address[] memory) {}
+    function getActiveOracleNodes() public view returns (address[] memory) {
+        // validate to check if oracles exist in the whitelist
+        if (oracles.length == 0) revert NoOraclesAvailable();
+    }
 }
