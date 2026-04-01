@@ -124,6 +124,7 @@ contract WhitelistOracle {
             SimpleOracle currentOracle = oracles[i];
             (uint256 price, uint256 timestamp) = currentOracle.getPrice();
 
+            // Check if the timestamp is within the last STALE_DATA_WINDOW
             if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
                 freshPrices[index] = price;
                 index++;
@@ -146,8 +147,8 @@ contract WhitelistOracle {
      * @return An array of addresses representing the currently active oracle contracts
      */
     function getActiveOracleNodes() public view returns (address[] memory) {
-        // validate to check if oracles exist in the whitelist
-        if (oracles.length == 0) revert NoOraclesAvailable();
+        // validate to check if oracles exist in the whitelist, if not return empty array
+        if (oracles.length == 0) return new address[](0);
 
         // first pass: count valid oracles and loop through each oracle
         uint256 validCount = 0;
@@ -161,6 +162,11 @@ contract WhitelistOracle {
             }
         }
 
+        // If no valid oracles, return empty array
+        if (validCount == 0) {
+            return new address[](0); // Return empty array
+        }
+
         // second pass: collect valid oracle addresses
         address[] memory validAddresses = new address[](validCount);
         uint256 index = 0;
@@ -169,6 +175,7 @@ contract WhitelistOracle {
             SimpleOracle currentOracle = oracles[i];
             (, uint256 timestamp) = currentOracle.getPrice();
 
+            // Check if the timestamp is within the last STALE_DATA_WINDOW
             if (block.timestamp - timestamp <= STALE_DATA_WINDOW) {
                 validAddresses[index] = address(currentOracle);
                 index++;
