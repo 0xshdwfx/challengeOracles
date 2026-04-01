@@ -105,7 +105,10 @@ contract StakingOracle {
      * @dev Creates a new OracleNode struct and adds the sender to the nodeAddresses array.
      *      Requires minimum stake amount and prevents duplicate registrations.
      */
-    function registerNode(uint256 amount) public {}
+    function registerNode(uint256 amount) public {
+        // check to ensure user has minumum required ether to stake
+        if (amount < MINIMUM_STAKE) revert InsufficientStake();
+    }
 
     /**
      * @notice Updates the price reported by an oracle node (only registered nodes)
