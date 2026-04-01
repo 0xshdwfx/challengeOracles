@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.8.0 <0.9.0;
 
-import { ORA } from "./OracleToken.sol";
-import { StatisticsUtils } from "../utils/StatisticsUtils.sol";
+import {ORA} from "./OracleToken.sol";
+import {StatisticsUtils} from "../utils/StatisticsUtils.sol";
 
 contract StakingOracle {
     using StatisticsUtils for uint256[];
@@ -139,12 +139,8 @@ contract StakingOracle {
      * @param reportIndex The index of node in the prices and reporters arrays
      * @param nodeAddressesIndex The index of the node to slash in the nodeAddresses array
      */
-    function slashNode(
-        address nodeToSlash,
-        uint256 bucketNumber,
-        uint256 reportIndex,
-        uint256 nodeAddressesIndex
-    ) public {}
+    function slashNode(address nodeToSlash, uint256 bucketNumber, uint256 reportIndex, uint256 nodeAddressesIndex)
+        public {}
 
     /**
      * @notice Allows a registered node to exit the system and withdraw their stake
@@ -172,7 +168,9 @@ contract StakingOracle {
      * @notice Returns the list of registered oracle node addresses
      * @return Array of registered oracle node addresses
      */
-    function getNodeAddresses() public view returns (address[] memory) {}
+    function getNodeAddresses() public view returns (address[] memory) {
+        return nodeAddresses;
+    }
 
     /**
      * @notice Returns the stored median price from the most recently completed bucket
@@ -195,10 +193,11 @@ contract StakingOracle {
      * @return price The price of the node at the specified bucket
      * @return slashed The slashed status of the node at the specified bucket
      */
-    function getSlashedStatus(
-        address nodeAddress,
-        uint256 bucketNumber
-    ) public view returns (uint256 price, bool slashed) {}
+    function getSlashedStatus(address nodeAddress, uint256 bucketNumber)
+        public
+        view
+        returns (uint256 price, bool slashed)
+    {}
 
     /**
      * @notice Returns the effective stake accounting for inactivity penalties via missed buckets
