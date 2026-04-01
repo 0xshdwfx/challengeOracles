@@ -108,7 +108,7 @@ contract StakingOracle {
     function registerNode(uint256 amount) public {
         // check to ensure user has minumum required ether to stake
         if (amount < MINIMUM_STAKE) revert InsufficientStake();
-        if (nodes[msg.sender] != 0) revert NodeAlreadyRegistered();
+        if (nodes[msg.sender].stakedAmount != 0) revert NodeAlreadyRegistered();
     }
 
     /**
