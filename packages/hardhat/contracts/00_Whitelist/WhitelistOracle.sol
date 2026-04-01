@@ -151,7 +151,7 @@ contract WhitelistOracle {
 
         // first pass: count valid oracles and loop through each oracle
         uint256 validCount = 0;
-        for (uint256 i = 0; i < oracles.legnth; i++) {
+        for (uint256 i = 0; i < oracles.length; i++) {
             SimpleOracle currentOracle = oracles[i];
             (, uint256 timestamp) = currentOracle.getPrice();
 
@@ -162,7 +162,7 @@ contract WhitelistOracle {
         }
 
         // second pass: collect valid oracle addresses
-        uint256[] memory validAddresses = new address[](validCount);
+        address[] memory validAddresses = new address[](validCount);
         uint256 index = 0;
 
         for (uint256 i = 0; i < oracles.length; i++) {
