@@ -156,6 +156,9 @@ contract StakingOracle {
         bool success = oracleToken.transferFrom(msg.sender, address(this), amount);
         if (!success) revert TransferFailed();
 
+        // increment stakedAmount
+        nodes[msg.sender].stakedAmount += amount;
+
         // emit event
         emit StakeAdded(msg.sender, amount);
     }
