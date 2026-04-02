@@ -122,7 +122,7 @@ contract StakingOracle {
         });
 
         // transfer ORA from user to contract
-        if (!ORA.transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
+        if (!oracleToken.transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
     }
 
     /**
