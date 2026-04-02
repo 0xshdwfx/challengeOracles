@@ -148,7 +148,10 @@ contract StakingOracle {
     /**
      * @notice Allows a registered node to increase its ORA token stake
      */
-    function addStake(uint256 amount) public onlyNode {}
+    function addStake(uint256 amount) public onlyNode {
+        // check to ensure amount staked is not 0
+        if (amount == 0) revert InsufficientStake();
+    }
 
     /**
      * @notice Records the median price for a bucket once sufficient reports are available
