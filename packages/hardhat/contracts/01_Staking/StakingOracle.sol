@@ -151,6 +151,10 @@ contract StakingOracle {
     function addStake(uint256 amount) public onlyNode {
         // check to ensure amount staked is not 0
         if (amount == 0) revert InsufficientStake();
+
+        // transfer ORA from user to contract
+        bool success = oracleToken.transferFrom(msg.sender, address(this), amount);
+        if (!success) revert TransferFailed();
     }
 
     /**
