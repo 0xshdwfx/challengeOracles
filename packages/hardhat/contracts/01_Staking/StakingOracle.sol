@@ -111,18 +111,19 @@ contract StakingOracle {
         // check to ensure node is not already registered
         if (nodes[msg.sender].stakedAmount != 0) revert NodeAlreadyRegistered();
 
+        // transfer ORA from user to contract
+        bool success = oracleToken.transferFrom(msg.sender, address(this), amount);
+        if (!success) revert TransferFailed();
+
         // create new OracleNode
         nodes[msg.sender] = OracleNode({
             stakedAmount: amount,
             lastReportedBucket: 0,
             reportCount: 0,
             claimedReportCount: 0,
-            firstBucket: block.timestamp,
+            firstBucket: getCurrentBucketNumber(),
             active: true
         });
-
-        // transfer ORA from user to contract
-        if (!oracleToken.transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
 
         // add node address to nodeAddresses array
         nodeAddresses.push(msg.sender);
