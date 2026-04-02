@@ -155,6 +155,9 @@ contract StakingOracle {
         // transfer ORA from user to contract
         bool success = oracleToken.transferFrom(msg.sender, address(this), amount);
         if (!success) revert TransferFailed();
+
+        // emit event
+        emit StakeAdded(msg.sender, amount);
     }
 
     /**
