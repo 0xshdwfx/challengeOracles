@@ -123,6 +123,12 @@ contract StakingOracle {
 
         // transfer ORA from user to contract
         if (!oracleToken.transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
+
+        // add node address to nodeAddresses array
+        nodeAddresses.push(msg.sender);
+
+        // emit event
+        emit NodeRegistered(msg.sender, amount);
     }
 
     /**
