@@ -247,6 +247,14 @@ contract StakingOracle {
 
         // calculate missed buckets
         uint256 missedBuckets = nodes[nodeAddress].claimedReportCount - nodes[nodeAddress].reportCount;
+
+        // calculate effective stake
+        // Use int256 to allow negative values during calculation
+        int256 stake = nodes[nodeAddress].stakedAmount - int256(missedBuckets * INACTIVITY_PENALTY);
+        // floor at 0: if negative, return 0; otherwise return the stake
+        uint256 effectiveStake = stake < 0 ? 0 : uint256(stake);
+
+        return effectiveStake;
     }
 
     /**
