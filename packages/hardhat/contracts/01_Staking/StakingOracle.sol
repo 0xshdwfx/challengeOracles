@@ -242,19 +242,23 @@ contract StakingOracle {
      * @dev Effective stake = stakedAmount - (missedBuckets * INACTIVITY_PENALTY), floored at 0
      */
     function getEffectiveStake(address nodeAddress) public view returns (uint256) {
-        // validation to ensure node is active
-        if (!nodes[nodeAddress].active) return 0;
-
-        // calculate missed buckets
-        uint256 missedBuckets = nodes[nodeAddress].claimedReportCount - nodes[nodeAddress].reportCount;
-
-        // calculate effective stake
-        // Use int256 to allow negative values during calculation
-        int256 stake = nodes[nodeAddress].stakedAmount - int256(missedBuckets * INACTIVITY_PENALTY);
-        // floor at 0: if negative, return 0; otherwise return the stake
-        uint256 effectiveStake = stake < 0 ? 0 : uint256(stake);
-
-        return effectiveStake;
+        OracleNode memory n = nodes[nodeAddress];
+        if (!n.active) return 0;
+        uint256 currentBucket = getCurrentBucketNumber();
+        if (currentBucket == n.firstBucket) return n.stakedAmount;
+        // Expected reports are only for fully completed buckets since registration (exclude current bucket)
+        uint256 expectedReports = currentBucket - n.firstBucket;
+        // Do not assume future reports; penalize only after a bucket has passed
+        uint256 actualReportsCompleted = n.reportCount;
+        // Exclude a report made in the current bucket from completed reports to avoid reducing past penalties
+        if (n.lastReportedBucket == currentBucket && actualReportsCompleted > 0) {
+            actualReportsCompleted -= 1;
+        }
+        if (actualReportsCompleted >= expectedReports) return n.stakedAmount; // no penalty if on target
+        uint256 missed = expectedReports - actualReportsCompleted;
+        uint256 penalty = missed * INACTIVITY_PENALTY;
+        if (penalty > n.stakedAmount) return 0;
+        return n.stakedAmount - penalty;
     }
 
     /**
