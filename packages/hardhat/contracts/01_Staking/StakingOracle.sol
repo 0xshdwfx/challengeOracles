@@ -243,7 +243,10 @@ contract StakingOracle {
      */
     function getEffectiveStake(address nodeAddress) public view returns (uint256) {
         // validation to ensure node is active
-        if (!nodes[msg.sender].active) return 0;
+        if (!nodes[nodeAddress].active) return 0;
+
+        // calculate missed buckets
+        uint256 missedBuckets = nodes[nodeAddress].claimedReportCount - nodes[nodeAddress].reportCount;
     }
 
     /**
