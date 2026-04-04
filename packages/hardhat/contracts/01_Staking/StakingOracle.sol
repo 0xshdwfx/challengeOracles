@@ -137,7 +137,10 @@ contract StakingOracle {
      * @dev Updates the node's lastReportedBucket and price in that bucket. Requires sufficient stake.
      * @param price The new price value to report
      */
-    function reportPrice(uint256 price) public onlyNode {}
+    function reportPrice(uint256 price) public onlyNode {
+        // verify price is not zero
+        if (price == 0) revert InvalidPrice();
+    }
 
     /**
      * @notice Allows active and inactive nodes to claim accumulated ORA token rewards
