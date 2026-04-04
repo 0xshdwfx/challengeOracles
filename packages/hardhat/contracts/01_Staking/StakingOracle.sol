@@ -140,6 +140,10 @@ contract StakingOracle {
     function reportPrice(uint256 price) public onlyNode {
         // verify price is not zero
         if (price == 0) revert InvalidPrice();
+
+        // verify node has sufficent effective stake
+        uint256 effectiveStake = getEffectiveStake(msg.sender);
+        if (effectiveStake == 0) revert InsufficientStake();
     }
 
     /**
