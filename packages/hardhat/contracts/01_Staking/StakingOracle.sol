@@ -148,6 +148,14 @@ contract StakingOracle {
         // prevent reporting twice in the same bucket
         uint256 currentBucket = getCurrentBucketNumber();
         if (nodes[msg.sender].lastReportedBucket == currentBucket) revert AlreadyReportedInCurrentBucket();
+
+        // store node's report - reporter and price
+        // update node's last reported bucket
+        nodes[msg.sender].lastReportedBucket = currentBucket;
+        // store the reporters address
+        blockBuckets[currentBucket].reporters.push(msg.sender);
+        // store the price they reported
+        blockBuckets[currentBucket].prices.push(price);
     }
 
     /**
