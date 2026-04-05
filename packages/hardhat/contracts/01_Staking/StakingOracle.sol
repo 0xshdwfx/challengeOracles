@@ -159,6 +159,9 @@ contract StakingOracle {
 
         // increment reportCount
         nodes[msg.sender].reportCount++;
+
+        // emit event
+        emit PriceReported(node[msg.sender], price, nodes[msg.sender].lastReportedBucket);
     }
 
     /**
