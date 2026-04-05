@@ -156,6 +156,9 @@ contract StakingOracle {
         blockBuckets[currentBucket].reporters.push(msg.sender);
         // store the price they reported
         blockBuckets[currentBucket].prices.push(price);
+
+        // increment reportCount
+        nodes[msg.sender].reportCount++;
     }
 
     /**
