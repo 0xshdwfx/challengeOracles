@@ -144,12 +144,14 @@ contract StakingOracle {
         // verify node has sufficent effective stake
         if (getEffectiveStake(msg.sender) < MINIMUM_STAKE) revert InsufficientStake();
 
+        // create reference to node's data in storage
         OracleNode storage node = nodes[msg.sender];
 
         // prevent reporting twice in the same bucket & update node's last reported bucket
         uint256 currentBucket = getCurrentBucketNumber();
         if (node.lastReportedBucket == currentBucket) revert AlreadyReportedInCurrentBucket();
 
+        // create a reference to the current bucket's data
         BlockBucket storage bucket = blockBuckets[currentBucket];
 
         // store node's report - reporter and price
