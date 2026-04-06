@@ -142,8 +142,7 @@ contract StakingOracle {
         if (price == 0) revert InvalidPrice();
 
         // verify node has sufficent effective stake
-        uint256 effectiveStake = getEffectiveStake(msg.sender);
-        if (effectiveStake == 0) revert InsufficientStake();
+        if (getEffectiveStake(msg.sender) < MINIMUM_STAKE) revert InsufficientStake();
 
         // prevent reporting twice in the same bucket
         uint256 currentBucket = getCurrentBucketNumber();
