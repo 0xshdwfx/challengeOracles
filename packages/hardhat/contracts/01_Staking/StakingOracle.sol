@@ -144,23 +144,25 @@ contract StakingOracle {
         // verify node has sufficent effective stake
         if (getEffectiveStake(msg.sender) < MINIMUM_STAKE) revert InsufficientStake();
 
-        // prevent reporting twice in the same bucket
+        OracleNode storage node = nodes[msg.sender];
+
+        // prevent reporting twice in the same bucket & update node's last reported bucket
         uint256 currentBucket = getCurrentBucketNumber();
-        if (nodes[msg.sender].lastReportedBucket == currentBucket) revert AlreadyReportedInCurrentBucket();
+        if (node.lastReportedBucket == currentBucket) revert AlreadyReportedInCurrentBucket();
+
+        BlockBucket storage bucket = blockBuckets[currentBucket];
 
         // store node's report - reporter and price
-        // update node's last reported bucket
-        nodes[msg.sender].lastReportedBucket = currentBucket;
         // store the reporters address
-        blockBuckets[currentBucket].reporters.push(msg.sender);
+        bucket.reporters.push(msg.sender);
         // store the price they reported
-        blockBuckets[currentBucket].prices.push(price);
+        bucket.prices.push(price);
 
         // increment reportCount
-        nodes[msg.sender].reportCount++;
+        node.reportCount++;
 
         // emit event
-        emit PriceReported(node[msg.sender], price, nodes[msg.sender].lastReportedBucket);
+        emit PriceReported(msg.sender, price, currentBucket);
     }
 
     /**
