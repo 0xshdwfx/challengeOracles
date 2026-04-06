@@ -158,6 +158,9 @@ contract StakingOracle {
         // store the price they reported
         bucket.prices.push(price);
 
+        // update node's lastReportedBucket
+        node.lastReportedBucket = currentBucket;
+
         // increment reportCount
         node.reportCount++;
 
