@@ -184,7 +184,10 @@ contract StakingOracle {
         if (reportsDelta == 0) revert NoRewardsAvailable();
 
         // update claimedReportCount count
-        node.claimedReportCount += reportsDelta;
+        node.claimedReportCount = node.reportCount;
+
+        // mint reward ORA tokens
+        oracleToken.mint(msg.sender, reportsDelta * REWARD_PER_REPORT);
     }
 
     /**
