@@ -217,7 +217,13 @@ contract StakingOracle {
      * @dev Anyone who uses the oracle's price feed can call this function to record the median price for a bucket.
      * @param bucketNumber The bucket number to finalize
      */
-    function recordBucketMedian(uint256 bucketNumber) public {}
+    function recordBucketMedian(uint256 bucketNumber) public {
+        // create a reference to the bucket's data
+        BlockBucket storage bucket = blockBuckets[bucketNumber];
+
+        // add validation - revert if median price is already set
+        if (bucket.medianPrice != 0) revert BucketMedianAlreadyRecorded();
+    }
 
     /**
      * @notice Slashes a node for giving a price that is deviated too far from the average
