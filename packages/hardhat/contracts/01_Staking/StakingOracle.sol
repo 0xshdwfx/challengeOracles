@@ -223,6 +223,10 @@ contract StakingOracle {
 
         // add validation - revert if median price is already set
         if (bucket.medianPrice != 0) revert BucketMedianAlreadyRecorded();
+
+        // ensure only past buckets are used
+        uint256 currentBucket = getCurrentBucketNumber();
+        if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
     }
 
     /**
