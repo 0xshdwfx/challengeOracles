@@ -182,6 +182,9 @@ contract StakingOracle {
         uint256 reportsDelta = node.reportCount - node.claimedReportCount;
         // revert with error if difference between the two is 0
         if (reportsDelta == 0) revert NoRewardsAvailable();
+
+        // update claimedReportCount count
+        node.claimedReportCount += reportsDelta;
     }
 
     /**
