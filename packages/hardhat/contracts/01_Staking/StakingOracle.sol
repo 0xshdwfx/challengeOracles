@@ -187,7 +187,11 @@ contract StakingOracle {
         node.claimedReportCount = node.reportCount;
 
         // mint reward ORA tokens
-        oracleToken.mint(msg.sender, reportsDelta * REWARD_PER_REPORT);
+        uint256 amount = reportsDelta * REWARD_PER_REPORT;
+        oracleToken.mint(msg.sender, amount);
+
+        // emit event
+        emit NodeRewarded(msg.sender, amount);
     }
 
     /**
