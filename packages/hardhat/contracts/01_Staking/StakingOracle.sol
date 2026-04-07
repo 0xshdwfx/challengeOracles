@@ -174,7 +174,15 @@ contract StakingOracle {
      * @notice Allows active and inactive nodes to claim accumulated ORA token rewards
      * @dev Calculates rewards based on time elapsed since last claim.
      */
-    function claimReward() public {}
+    function claimReward() public {
+        // create reference to node's data in storage
+        OracleNode storage node = nodes[msg.sender];
+
+        // calculate unclaimed reports - ie how many rewards they are owed
+        uint256 reportsDelta = node.reportCount - node.claimedReportCount;
+        // revert with error if difference between the two is 0
+        if (reportsDelta == 0) revert NoRewardsAvailable();
+    }
 
     /**
      * @notice Allows a registered node to increase its ORA token stake
