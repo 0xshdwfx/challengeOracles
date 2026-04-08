@@ -234,6 +234,9 @@ contract StakingOracle {
         uint256 median = StatisticsUtils.getMedian(pricesCopy);
         // store median price in the bucket
         bucket.medianPrice = median;
+
+        // emit event
+        emit BucketMedianRecorded(bucketNumber, median);
     }
 
     /**
