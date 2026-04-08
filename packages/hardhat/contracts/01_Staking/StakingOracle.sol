@@ -303,7 +303,16 @@ contract StakingOracle {
      * @param bucketNumber The bucket number to read the median price from
      * @return The median price stored for the bucket
      */
-    function getPastPrice(uint256 bucketNumber) public view returns (uint256) {}
+    function getPastPrice(uint256 bucketNumber) public view returns (uint256) {
+        // create storage reference for historical buckets
+        BlockBucket storage bucket = blockBuckets[bucketNumber];
+
+        // verify that only historical buckets are used and revert if bucket is not finalised
+        if (bucket.medianPrice == 0) revert MedianNotRecorded();
+
+        // return the median price stored in the historical bucket
+        return bucket.medianPrice;
+    }
 
     /**
      * @notice Returns the price and slashed status of a node at a given bucket
