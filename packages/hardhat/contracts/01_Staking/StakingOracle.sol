@@ -289,6 +289,9 @@ contract StakingOracle {
         // get most recent compeleted bucket
         uint256 currentBucket = getCurrentBucketNumber();
         uint256 mostRecentCompletedBucket = currentBucket - 1;
+
+        // retrieve the median price from the bucket
+        uint256 latestPrice = blockBuckets[mostRecentCompletedBucket].medianPrice;
     }
 
     /**
