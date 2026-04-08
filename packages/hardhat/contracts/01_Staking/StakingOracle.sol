@@ -286,15 +286,16 @@ contract StakingOracle {
      * @return The median price for the last finalized bucket
      */
     function getLatestPrice() public view returns (uint256) {
-        // get most recent compeleted bucket
-        uint256 currentBucket = getCurrentBucketNumber();
-        uint256 mostRecentCompletedBucket = currentBucket - 1;
+        // Get the bucket from one position back (most recent completed bucket)
+        // and create a storage reference to it
+        BlockBucket storage bucket = blockBuckets[getCurrentBucketNumber() - 1];
 
-        // retrieve the median price for the most recent completed bucket
-        uint256 latestPrice = blockBuckets[mostRecentCompletedBucket].medianPrice;
+        // Check if the median price has been recorded for this bucket
+        // If medianPrice is 0, bucket has not been finalised yet
+        if (bucket.medianPrice == 0) revert MedianNotRecorded();
 
-        // revert to verify that bucket has been finalised
-        if (latestPrice == 0) revert MedianNotRecorded();
+        // Return the median price stored in the bucket
+        return bucket.medianPrice;
     }
 
     /**
