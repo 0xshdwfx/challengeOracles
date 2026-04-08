@@ -227,6 +227,13 @@ contract StakingOracle {
         // ensure only past buckets are used
         uint256 currentBucket = getCurrentBucketNumber();
         if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
+
+        // calculate median
+        // create memory copy of prices[]
+        uint256[] memory pricesCopy = bucket.prices;
+        uint256 median = StatisticsUtils.getMedian(pricesCopy);
+        // store median price in the bucket
+        bucket.medianPrice = median;
     }
 
     /**
