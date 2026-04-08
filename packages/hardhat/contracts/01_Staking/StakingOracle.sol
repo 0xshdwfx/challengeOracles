@@ -285,7 +285,11 @@ contract StakingOracle {
      * @dev Requires that the median for the bucket be recorded via recordBucketMedian
      * @return The median price for the last finalized bucket
      */
-    function getLatestPrice() public view returns (uint256) {}
+    function getLatestPrice() public view returns (uint256) {
+        // get most recent compeleted bucket
+        uint256 currentBucket = getCurrentBucketNumber();
+        uint256 mostRecentCompletedBucket = currentBucket - 1;
+    }
 
     /**
      * @notice Returns the stored median price from a specified bucket
