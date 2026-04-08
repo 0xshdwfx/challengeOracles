@@ -230,13 +230,14 @@ contract StakingOracle {
 
         // calculate median
         // create memory copy of prices[]
-        uint256[] memory pricesCopy = bucket.prices;
-        uint256 median = StatisticsUtils.getMedian(pricesCopy);
+        uint256[] memory prices = bucket.prices;
+        // sort prices
+        prices.sort();
         // store median price in the bucket
-        bucket.medianPrice = median;
+        bucket.medianPrice = prices.getMedian();
 
         // emit event
-        emit BucketMedianRecorded(bucketNumber, median);
+        emit BucketMedianRecorded(bucketNumber, bucket.medianPrice);
     }
 
     /**
