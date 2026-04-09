@@ -325,7 +325,17 @@ contract StakingOracle {
         public
         view
         returns (uint256 price, bool slashed)
-    {}
+    {
+        // create a reference to the bucket's data
+        BlockBucket storage bucket = blockBuckets[bucketNumber];
+
+        // loop through reporters[] to match nodeAddress to prices and slashedOffenses
+        for (uint256 i = 0; i < bucket.reporters.length; i++) {
+            address reporter = bucket.reporters[i];
+            uint256 price = bucket.prices[i];
+            bool slashed = bucket.slashedOffenses[reporter];
+        }
+    }
 
     /**
      * @notice Returns the effective stake accounting for inactivity penalties via missed buckets
