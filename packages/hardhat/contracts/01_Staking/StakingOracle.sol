@@ -390,5 +390,12 @@ contract StakingOracle {
      * @param medianPrice The average price of the bucket
      * @return True if the price deviation is greater than the threshold, false otherwise
      */
-    function _checkPriceDeviated(uint256 reportedPrice, uint256 medianPrice) internal pure returns (bool) {}
+    function _checkPriceDeviated(uint256 reportedPrice, uint256 medianPrice) internal pure returns (bool) {
+        // calculate absolute deviation
+        uint256 deviation = reportedPrice > medianPrice ? reportedPrice - medianPrice : medianPrice - reportedPrice;
+        // convert to Basis Points - BPS
+        uint256 deviationBps = (deviation * 10_000) / medianPrice;
+        // check of deviation exceeds maximum and return bool
+        return deviationBps > MAX_DEVIATION_BPS;
+    }
 }
