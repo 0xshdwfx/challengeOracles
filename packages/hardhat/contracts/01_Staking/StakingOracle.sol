@@ -332,8 +332,13 @@ contract StakingOracle {
         // loop through reporters[] to match nodeAddress to prices and slashedOffenses
         for (uint256 i = 0; i < bucket.reporters.length; i++) {
             address reporter = bucket.reporters[i];
-            uint256 price = bucket.prices[i];
-            bool slashed = bucket.slashedOffenses[reporter];
+
+            // check if reporter matches nodeAddress
+            if (reporter == nodeAddress) {
+                price = bucket.prices[i];
+                slashed = bucket.slashedOffenses[reporter];
+                return (price, slashed);
+            }
         }
     }
 
