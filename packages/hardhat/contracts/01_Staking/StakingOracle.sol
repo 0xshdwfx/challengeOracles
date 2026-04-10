@@ -371,7 +371,16 @@ contract StakingOracle {
      * @param bucketNumber The bucket number to get the outliers from
      * @return Array of node addresses considered outliers
      */
-    function getOutlierNodes(uint256 bucketNumber) public view returns (address[] memory) {}
+    function getOutlierNodes(uint256 bucketNumber) public view returns (address[] memory) {
+        // create a reference to the bucket's data
+        BlockBucket storage bucket = blockBuckets[bucketNumber];
+
+        // loop through reporters[]
+        for (uint256 i = 0; i < bucket.reporters.length; i++) {
+            address reporter = bucket.reporters[i];
+            uint256 price = bucket.prices[i];
+        }
+    }
 
     //////////////////////////
     /// Internal Functions ///
@@ -395,7 +404,7 @@ contract StakingOracle {
         uint256 deviation = reportedPrice > medianPrice ? reportedPrice - medianPrice : medianPrice - reportedPrice;
         // convert to Basis Points - BPS
         uint256 deviationBps = (deviation * 10_000) / medianPrice;
-        // check of deviation exceeds maximum and return bool
+        // check if deviation exceeds maximum and return bool
         return deviationBps > MAX_DEVIATION_BPS;
     }
 }
