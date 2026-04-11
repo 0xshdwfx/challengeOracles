@@ -389,6 +389,10 @@ contract StakingOracle {
                 outlierNodeCount++;
             }
         }
+
+        // create array with exact size and fill it with outlierNodeCount
+        address[] memory outlierNodes = new address[](outlierNodeCount);
+        uint256 index = 0;
     }
 
     //////////////////////////
