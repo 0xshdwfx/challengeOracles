@@ -393,6 +393,22 @@ contract StakingOracle {
         // create array with exact size and fill it with outlierNodeCount
         address[] memory outlierNodes = new address[](outlierNodeCount);
         uint256 index = 0;
+
+        // second pass to fill array with outlier addresses
+        for (uint256 i = 0; i < bucket.reporters.length; i++) {
+            address reporter = bucket.reporters[i];
+            uint256 price = bucket.prices[i];
+            uint256 medianPrice = bucket.medianPrice;
+            bool outlier = _checkPriceDeviated(price, medianPrice);
+
+            // if _checkPriceDeviated is true fill outlierNodes array with outlier nodes
+            if (outlier) {
+                outlierNodes[index] = reporter;
+                index++;
+            }
+        }
+
+        return outlierNodes;
     }
 
     //////////////////////////
