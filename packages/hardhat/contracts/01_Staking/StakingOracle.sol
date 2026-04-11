@@ -375,10 +375,19 @@ contract StakingOracle {
         // create a reference to the bucket's data
         BlockBucket storage bucket = blockBuckets[bucketNumber];
 
+        // storage variable for node outliers
+        uint256 outlierNodeCount = 0;
         // loop through reporters[]
         for (uint256 i = 0; i < bucket.reporters.length; i++) {
             address reporter = bucket.reporters[i];
             uint256 price = bucket.prices[i];
+            uint256 medianPrice = bucket.medianPrice;
+            bool outlier = _checkPriceDeviated(price, medianPrice);
+
+            // check if _checkPriceDeviated returns true and then increment outlier count
+            if (outlier) {
+                outlierNodeCount++;
+            }
         }
     }
 
