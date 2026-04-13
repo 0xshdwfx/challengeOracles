@@ -375,17 +375,21 @@ contract StakingOracle {
         // create a reference to the bucket's data
         BlockBucket storage bucket = blockBuckets[bucketNumber];
 
+        // If medianPrice is 0, bucket has not been finalised yet
+        if (bucket.medianPrice == 0) revert MedianNotRecorded();
+
         // storage variable for node outliers
         uint256 outlierNodeCount = 0;
         // loop through reporters[]
         for (uint256 i = 0; i < bucket.reporters.length; i++) {
             address reporter = bucket.reporters[i];
+
+            // ignore nodes already marked slashed
+            if (bucket.slashedOffenses[reporter]) continue;
+
             uint256 price = bucket.prices[i];
             uint256 medianPrice = bucket.medianPrice;
             bool outlier = _checkPriceDeviated(price, medianPrice);
-
-            // If medianPrice is 0, bucket has not been finalised yet
-            if (bucket.medianPrice == 0) revert MedianNotRecorded();
 
             // check if _checkPriceDeviated returns true and then increment outlier count
             if (outlier) {
@@ -400,6 +404,10 @@ contract StakingOracle {
         // second pass to fill array with outlier addresses
         for (uint256 i = 0; i < bucket.reporters.length; i++) {
             address reporter = bucket.reporters[i];
+
+            // ignore nodes already marked slashed
+            if (bucket.slashedOffenses[reporter]) continue;
+
             uint256 price = bucket.prices[i];
             uint256 medianPrice = bucket.medianPrice;
             bool outlier = _checkPriceDeviated(price, medianPrice);
