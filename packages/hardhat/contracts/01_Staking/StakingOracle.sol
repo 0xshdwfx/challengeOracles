@@ -384,6 +384,9 @@ contract StakingOracle {
             uint256 medianPrice = bucket.medianPrice;
             bool outlier = _checkPriceDeviated(price, medianPrice);
 
+            // If medianPrice is 0, bucket has not been finalised yet
+            if (bucket.medianPrice == 0) revert MedianNotRecorded();
+
             // check if _checkPriceDeviated returns true and then increment outlier count
             if (outlier) {
                 outlierNodeCount++;
