@@ -431,7 +431,10 @@ contract StakingOracle {
      * @param nodeAddress The address of the node to remove
      * @param index The index of the node to remove
      */
-    function _removeNode(address nodeAddress, uint256 index) internal {}
+    function _removeNode(address nodeAddress, uint256 index) internal {
+        // revert if index is invalid/out of bounds
+        if (index >= nodeAddresses) revert IndexOutOfBounds();
+    }
 
     /**
      * @notice Checks if the price deviation is greater than the threshold
