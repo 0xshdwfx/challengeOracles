@@ -437,6 +437,15 @@ contract StakingOracle {
 
         // revert if address at index does not match nodeAddress
         if (nodeAddresses[index] != nodeAddress) revert NodeNotAtGivenIndex();
+
+        // swap the element at index with the last element
+        nodeAddresses[index] = nodeAddresses[nodeAddresses.length - 1];
+
+        // remove the last element
+        nodeAddresses.pop();
+
+        // update node's status to inactive
+        nodes[nodeAddress].active = false;
     }
 
     /**
