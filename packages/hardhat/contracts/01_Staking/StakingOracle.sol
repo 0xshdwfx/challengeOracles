@@ -248,7 +248,12 @@ contract StakingOracle {
      * @param nodeAddressesIndex The index of the node to slash in the nodeAddresses array
      */
     function slashNode(address nodeToSlash, uint256 bucketNumber, uint256 reportIndex, uint256 nodeAddressesIndex)
-        public {}
+        public
+    {
+        // ensure only past buckets are allowed
+        uint256 currentBucket = getCurrentBucketNumber();
+        if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
+    }
 
     /**
      * @notice Allows a registered node to exit the system and withdraw their stake
