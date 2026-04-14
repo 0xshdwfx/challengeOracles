@@ -433,7 +433,7 @@ contract StakingOracle {
      */
     function _removeNode(address nodeAddress, uint256 index) internal {
         // revert if index is invalid/out of bounds
-        if (index >= nodeAddresses) revert IndexOutOfBounds();
+        if (index >= nodeAddresses.length) revert IndexOutOfBounds();
     }
 
     /**
