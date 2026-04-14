@@ -250,9 +250,15 @@ contract StakingOracle {
     function slashNode(address nodeToSlash, uint256 bucketNumber, uint256 reportIndex, uint256 nodeAddressesIndex)
         public
     {
+        // create storage reference for historical buckets
+        BlockBucket storage bucket = blockBuckets[bucketNumber];
+
         // ensure only past buckets are allowed
         uint256 currentBucket = getCurrentBucketNumber();
         if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
+
+        // ensure bucket median is recorded
+        if (bucket.medianPrice == 0) revert MedianNotRecorded();
     }
 
     /**
