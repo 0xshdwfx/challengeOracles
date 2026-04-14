@@ -260,9 +260,13 @@ contract StakingOracle {
         // ensure bucket median is recorded
         if (bucket.medianPrice == 0) revert MedianNotRecorded();
 
-        // verify provided reportIndex and nodeAddressesIndex exist
+        // verify provided reportIndex and nodeAddressesIndex are valid
         if (reportIndex >= bucket.reporters.length) revert NodeNotAtGivenIndex();
         if (nodeAddressesIndex >= nodeAddresses.length) revert IndexOutOfBounds();
+
+        // check if price deviation is less than MAX_DEVIATION_BPS
+        uint256 reportedPrice = bucket.prices[reportIndex];
+        if (!_checkPriceDeviated(reportedPrice, bucket.medianPrice)) revert NotDeviated();
     }
 
     /**
