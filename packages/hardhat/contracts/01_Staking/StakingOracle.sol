@@ -259,6 +259,10 @@ contract StakingOracle {
 
         // ensure bucket median is recorded
         if (bucket.medianPrice == 0) revert MedianNotRecorded();
+
+        // verify provided reportIndex and nodeAddressesIndex exist
+        if (reportIndex >= bucket.reporters.length) revert NodeNotAtGivenIndex();
+        if (nodeAddressesIndex >= nodeAddresses.length) revert IndexOutOfBounds();
     }
 
     /**
