@@ -269,9 +269,9 @@ contract StakingOracle {
         // check to ensure node has not already been slashed
         if (bucket.slashedOffenses[nodeToSlash]) revert NodeAlreadySlashed();
 
-        // verify provided reportIndex and nodeAddressesIndex are valid
-        if (reportIndex >= bucket.reporters.length) revert NodeNotAtGivenIndex();
-        if (nodeAddressesIndex >= nodeAddresses.length) revert IndexOutOfBounds();
+        // verify provided report Index and node Index are valid
+        if (reportIndex >= bucket.reporters.length) revert IndexOutOfBounds();
+        if (nodeToSlash != bucket.reporters[reportIndex]) revert NodeNotAtGivenIndex();
 
         // check if price deviation is less than MAX_DEVIATION_BPS
         uint256 reportedPrice = bucket.prices[reportIndex];
