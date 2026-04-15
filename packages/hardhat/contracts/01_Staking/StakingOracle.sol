@@ -253,6 +253,9 @@ contract StakingOracle {
         // create storage reference for historical buckets
         BlockBucket storage bucket = blockBuckets[bucketNumber];
 
+        // create storage reference to node's data in storage
+        OracleNode storage node = nodes[nodeToSlash];
+
         // ensure only past buckets are allowed
         uint256 currentBucket = getCurrentBucketNumber();
         if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
