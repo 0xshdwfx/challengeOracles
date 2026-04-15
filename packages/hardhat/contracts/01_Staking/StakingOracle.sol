@@ -279,6 +279,8 @@ contract StakingOracle {
         bucket.slashedOffenses[nodeToSlash] = true;
         // calculate reward for the slasher
         uint256 reward = (slashAmount * SLASHER_REWARD_PERCENTAGE) / 100;
+        // transfer reward to the slasher
+        oracleToken.trasnfer(msg.sender, reward);
     }
 
     /**
