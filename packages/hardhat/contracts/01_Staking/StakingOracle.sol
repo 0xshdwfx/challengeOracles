@@ -317,8 +317,20 @@ contract StakingOracle {
         // withdrawable stake after accounting for penalties
         uint256 withdrawableStake = getEffectiveStake(msg.sender);
 
+        // set node stakeAmount to 0
+        node.stakedAmount = 0;
+
+        // mark node as inactive
+        node.active = false;
+
         // remove the node using pop and swap - within _removeNode method
         _removeNode(msg.sender, index);
+
+        // send the node it's stake
+        if (!oracleToken.transfer(msg.sender, withdrawableStake)) revert TransferFailed();
+
+        // emit event
+        emit NodeExited(msg.sender, withdrawableStake);
     }
 
     ////////////////////////
