@@ -275,6 +275,7 @@ contract StakingOracle {
 
         // check if price deviation is less than MAX_DEVIATION_BPS
         uint256 reportedPrice = bucket.prices[reportIndex];
+        if (reportedPrice == 0) revert NodeDidNotReport();
         if (!_checkPriceDeviated(reportedPrice, bucket.medianPrice)) revert NotDeviated();
 
         // calculate slashAmount based on how much stake the node has
