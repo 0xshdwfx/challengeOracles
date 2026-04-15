@@ -253,7 +253,7 @@ contract StakingOracle {
         // create storage reference for historical buckets
         BlockBucket storage bucket = blockBuckets[bucketNumber];
 
-        // create storage reference to node's data in storage
+        // create storage reference for node's data
         OracleNode storage node = nodes[nodeToSlash];
 
         // ensure only past buckets are allowed
@@ -270,6 +270,9 @@ contract StakingOracle {
         // check if price deviation is less than MAX_DEVIATION_BPS
         uint256 reportedPrice = bucket.prices[reportIndex];
         if (!_checkPriceDeviated(reportedPrice, bucket.medianPrice)) revert NotDeviated();
+
+        // calculate slashAmount based on how much stake the node has
+        uint256 slashAmount = node.stakedAmount > MISREPORT_PENALTY ? MISREPORT_PENALTY : node.stakedAmount;
     }
 
     /**
