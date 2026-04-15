@@ -250,7 +250,7 @@ contract StakingOracle {
     function slashNode(address nodeToSlash, uint256 bucketNumber, uint256 reportIndex, uint256 nodeAddressesIndex)
         public
     {
-        // check if node is active
+        // check if node exists and is active
         if (!nodes[nodeToSlash].active) revert NodeNotRegistered();
 
         // create storage reference for historical buckets
@@ -289,6 +289,7 @@ contract StakingOracle {
         }
         // mark node as slashed
         bucket.slashedOffenses[nodeToSlash] = true;
+
         // calculate reward for the slasher
         uint256 reward = (slashAmount * SLASHER_REWARD_PERCENTAGE) / 100;
         // transfer reward to the slasher
