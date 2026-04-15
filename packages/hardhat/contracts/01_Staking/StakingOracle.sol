@@ -313,6 +313,12 @@ contract StakingOracle {
 
         // ensure waiting period has passed before node can exit
         if (node.lastReportedBucket + WAITING_PERIOD > getCurrentBucketNumber()) revert WaitingPeriodNotOver();
+
+        // withdrawable stake after accounting for penalties
+        uint256 withdrawableStake = getEffectiveStake(msg.sender);
+
+        // remove the node using pop and swap - within _removeNode method
+        _removeNode(msg.sender, index);
     }
 
     ////////////////////////
