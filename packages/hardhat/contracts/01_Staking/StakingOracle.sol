@@ -250,6 +250,9 @@ contract StakingOracle {
     function slashNode(address nodeToSlash, uint256 bucketNumber, uint256 reportIndex, uint256 nodeAddressesIndex)
         public
     {
+        // check if node is active
+        if (!nodes[nodeToSlash].active) revert NodeNotRegistered();
+
         // create storage reference for historical buckets
         BlockBucket storage bucket = blockBuckets[bucketNumber];
 
@@ -258,7 +261,7 @@ contract StakingOracle {
 
         // ensure only past buckets are allowed
         uint256 currentBucket = getCurrentBucketNumber();
-        if (bucketNumber >= currentBucket) revert OnlyPastBucketsAllowed();
+        if (currentBucket == bucketNumber) revert OnlyPastBucketsAllowed();
 
         // ensure bucket median is recorded
         if (bucket.medianPrice == 0) revert MedianNotRecorded();
@@ -280,7 +283,8 @@ contract StakingOracle {
         // calculate reward for the slasher
         uint256 reward = (slashAmount * SLASHER_REWARD_PERCENTAGE) / 100;
         // transfer reward to the slasher
-        oracleToken.trasnfer(msg.sender, reward);
+        bool transferTokens = oracleToken.transfer(msg.sender, reward);
+        if (!transferTokens) revert TransferFailed();
 
         // emit event
         emit NodeSlashed(nodeToSlash, slashAmount);
