@@ -307,7 +307,13 @@ contract StakingOracle {
      *      node has been slashed if it reported a bad price before allowing it to exit.
      * @param index The index of the node to remove in nodeAddresses
      */
-    function exitNode(uint256 index) public onlyNode {}
+    function exitNode(uint256 index) public onlyNode {
+        // create storage reference for node's data
+        OracleNode storage node = nodes[msg.sender];
+
+        // ensure waiting period has passed before node can exit
+        if (node.lastReportedBucket + WAITING_PERIOD > getCurrentBucketNumber()) revert WaitingPeriodNotOver();
+    }
 
     ////////////////////////
     /// View Functions /////
