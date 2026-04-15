@@ -282,6 +282,11 @@ contract StakingOracle {
         uint256 slashAmount = node.stakedAmount > MISREPORT_PENALTY ? MISREPORT_PENALTY : node.stakedAmount;
         // remove slashed amount from node's stake
         node.stakedAmount -= slashAmount;
+        // remove node from nodeAddresses array if they have no stake left
+        if (node.stakedAmount == 0) {
+            _removeNode(nodeToSlash, nodeAddressesIndex);
+            emit NodeExited(nodeToSlash, 0);
+        }
         // mark node as slashed
         bucket.slashedOffenses[nodeToSlash] = true;
         // calculate reward for the slasher
