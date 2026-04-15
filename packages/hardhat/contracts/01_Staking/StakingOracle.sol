@@ -277,6 +277,8 @@ contract StakingOracle {
         node.stakedAmount -= slashAmount;
         // mark node as slashed
         bucket.slashedOffenses[nodeToSlash] = true;
+        // calculate reward for the slasher
+        uint256 reward = (slashAmount * SLASHER_REWARD_PERCENTAGE) / 100;
     }
 
     /**
