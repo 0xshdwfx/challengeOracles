@@ -327,7 +327,8 @@ contract StakingOracle {
         _removeNode(msg.sender, index);
 
         // send the node it's stake
-        if (!oracleToken.transfer(msg.sender, withdrawableStake)) revert TransferFailed();
+        bool success = oracleToken.transfer(msg.sender, withdrawableStake);
+        if (!success) revert TransferFailed();
 
         // emit event
         emit NodeExited(msg.sender, withdrawableStake);
