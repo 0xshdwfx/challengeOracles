@@ -281,6 +281,9 @@ contract StakingOracle {
         uint256 reward = (slashAmount * SLASHER_REWARD_PERCENTAGE) / 100;
         // transfer reward to the slasher
         oracleToken.trasnfer(msg.sender, reward);
+
+        // emit event
+        emit NodeSlashed(nodeToSlash, slashAmount);
     }
 
     /**
