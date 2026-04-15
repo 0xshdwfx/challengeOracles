@@ -266,6 +266,9 @@ contract StakingOracle {
         // ensure bucket median is recorded
         if (bucket.medianPrice == 0) revert MedianNotRecorded();
 
+        // check to ensure node has not already been slashed
+        if (bucket.slashedOffenses[nodeToSlash]) revert NodeAlreadySlashed();
+
         // verify provided reportIndex and nodeAddressesIndex are valid
         if (reportIndex >= bucket.reporters.length) revert NodeNotAtGivenIndex();
         if (nodeAddressesIndex >= nodeAddresses.length) revert IndexOutOfBounds();
