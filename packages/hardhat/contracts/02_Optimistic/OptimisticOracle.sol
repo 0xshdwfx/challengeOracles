@@ -144,6 +144,12 @@ contract OptimisticOracle {
     {
         // ensure reward is greater than 0
         if (msg.value == 0) revert InvalidValue();
+
+        // set startTime and accept 0 as current block timestamp
+        startTime = startTime == 0 ? block.timestamp : startTime;
+
+        // set endTime and accept 0
+        endTime = endTime == 0 ? startTime + MINIMUM_ASSERTION_WINDOW : endTime;
     }
 
     /**
