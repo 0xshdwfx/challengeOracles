@@ -150,6 +150,12 @@ contract OptimisticOracle {
 
         // set endTime and accept 0
         endTime = endTime == 0 ? startTime + MINIMUM_ASSERTION_WINDOW : endTime;
+
+        // validate that startTime is not in the past
+        if (startTime < block.timestamp) revert InvalidTime();
+
+        // validate that the time window given is greater than the MINIMUM_ASSERTION_WINDOW
+        if (endTime - startTime < MINIMUM_ASSERTION_WINDOW) revert InvalidTime();
     }
 
     /**
