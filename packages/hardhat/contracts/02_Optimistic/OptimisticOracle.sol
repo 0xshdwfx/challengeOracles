@@ -137,11 +137,14 @@ contract OptimisticOracle {
      * @param endTime When the assertion expires (0 for startTime + minimum window)
      * @return The unique assertion ID for the newly created assertion
      */
-    function assertEvent(
-        string memory description,
-        uint256 startTime,
-        uint256 endTime
-    ) external payable returns (uint256) {}
+    function assertEvent(string memory description, uint256 startTime, uint256 endTime)
+        external
+        payable
+        returns (uint256)
+    {
+        // ensure reward is greater than 0
+        if (msg.value == 0) revert InvalidValue();
+    }
 
     /**
      * @notice Proposes the outcome (true or false) for an asserted event
