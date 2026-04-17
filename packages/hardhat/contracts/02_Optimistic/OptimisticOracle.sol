@@ -194,6 +194,9 @@ contract OptimisticOracle {
     function proposeOutcome(uint256 assertionId, bool outcome) external payable {
         // check that the assertion exists
         if (assertions[assertionId].asserter == address(0)) revert AssertionNotFound();
+
+        // check that assertion has not been proposed yet
+        if (assertions[assertionId].proposer != address(0)) revert AssertionProposed();
     }
 
     /**
