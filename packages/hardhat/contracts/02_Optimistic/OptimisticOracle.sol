@@ -156,6 +156,23 @@ contract OptimisticOracle {
 
         // validate that the time window given is greater than the MINIMUM_ASSERTION_WINDOW
         if (endTime - startTime < MINIMUM_ASSERTION_WINDOW) revert InvalidTime();
+
+        // create new EventAssertion struct
+        uint256 assertionId = nextAssertionId;
+        assertions[assertionId] = EventAssertion({
+            asserter: msg.sender,
+            proposer: address(0),
+            disputer: address(0),
+            proposedOutcome: false,
+            resolvedOutcome: false,
+            reward: msg.value,
+            bond: 0,
+            startTime: startTime,
+            endTime: endTime,
+            claimed: false,
+            winner: address(0),
+            description: description
+        });
     }
 
     /**
