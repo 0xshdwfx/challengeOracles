@@ -191,7 +191,10 @@ contract OptimisticOracle {
      * @param assertionId The unique identifier of the assertion to propose an outcome for
      * @param outcome The proposed boolean outcome (true or false) for the event
      */
-    function proposeOutcome(uint256 assertionId, bool outcome) external payable {}
+    function proposeOutcome(uint256 assertionId, bool outcome) external payable {
+        // check that the assertion exists
+        if (assertions[assertionId].asserter == address(0)) revert AssertionNotFound();
+    }
 
     /**
      * @notice Disputes a proposed outcome by bonding ETH
