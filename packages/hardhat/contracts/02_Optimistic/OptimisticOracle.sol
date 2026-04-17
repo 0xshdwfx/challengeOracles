@@ -173,6 +173,15 @@ contract OptimisticOracle {
             winner: address(0),
             description: description
         });
+
+        // increment assertion ID for next assertion
+        nextAssertionId++;
+
+        // emit event
+        emit EventAsserted(assertionId, msg.sender, description, msg.value);
+
+        // return the assertion ID
+        return assertionId;
     }
 
     /**
