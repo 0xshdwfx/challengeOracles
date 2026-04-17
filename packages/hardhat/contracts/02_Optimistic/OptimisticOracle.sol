@@ -166,7 +166,7 @@ contract OptimisticOracle {
             proposedOutcome: false,
             resolvedOutcome: false,
             reward: msg.value,
-            bond: 0,
+            bond: msg.value * 2,
             startTime: startTime,
             endTime: endTime,
             claimed: false,
