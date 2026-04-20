@@ -205,6 +205,9 @@ contract OptimisticOracle {
         if (block.timestamp < assertion.startTime || block.timestamp > assertion.endTime) {
             revert InvalidTime();
         }
+
+        // validate corect bond amount is provided
+        if (msg.value != assertion.reward * 2) revert InvalidValue();
     }
 
     /**
