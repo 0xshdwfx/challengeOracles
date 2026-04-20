@@ -197,6 +197,11 @@ contract OptimisticOracle {
 
         // check that assertion has not been proposed yet
         if (assertions[assertionId].proposer != address(0)) revert AssertionProposed();
+
+        // validate timing constraints
+        if (block.timestamp < assertions[assertionId].startTime || block.timestamp > assertions[assertionId].endTime) {
+            revert InvalidTime();
+        }
     }
 
     /**
