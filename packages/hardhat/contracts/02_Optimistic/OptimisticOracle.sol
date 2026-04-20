@@ -192,14 +192,17 @@ contract OptimisticOracle {
      * @param outcome The proposed boolean outcome (true or false) for the event
      */
     function proposeOutcome(uint256 assertionId, bool outcome) external payable {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
         // check that the assertion exists
-        if (assertions[assertionId].asserter == address(0)) revert AssertionNotFound();
+        if (assertion.asserter == address(0)) revert AssertionNotFound();
 
         // check that assertion has not been proposed yet
-        if (assertions[assertionId].proposer != address(0)) revert AssertionProposed();
+        if (assertion.proposer != address(0)) revert AssertionProposed();
 
         // validate timing constraints
-        if (block.timestamp < assertions[assertionId].startTime || block.timestamp > assertions[assertionId].endTime) {
+        if (block.timestamp < assertion.startTime || block.timestamp > assertion.endTime) {
             revert InvalidTime();
         }
     }
