@@ -212,6 +212,9 @@ contract OptimisticOracle {
         // update the assertion with the proposal
         assertion.proposer = msg.sender;
         assertion.proposedOutcome = outcome;
+
+        // set endTime
+        assertion.endTime = block.timestamp + DISPUTE_WINDOW;
     }
 
     /**
