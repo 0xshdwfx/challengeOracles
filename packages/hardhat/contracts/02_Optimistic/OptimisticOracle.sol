@@ -207,7 +207,7 @@ contract OptimisticOracle {
         }
 
         // validate corect bond amount is provided
-        if (msg.value != assertion.reward * 2) revert InvalidValue();
+        if (msg.value != assertion.bond) revert InvalidValue();
 
         // update the assertion with the proposal
         assertion.proposer = msg.sender;
