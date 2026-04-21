@@ -263,6 +263,12 @@ contract OptimisticOracle {
 
         // check that no dispute has been raised
         if (assertion.disputer != address(0)) revert ProposalDisputed();
+
+        // ensure current time is after the dispute endTime
+        if (block.timestamp < assertion.endTime + DISPUTE_WINDOW) revert InvalidTime();
+
+        // ensure reward has not been claimed
+        if (assertion.claimed == true) revert AlreadyClaimed();
     }
 
     /**
