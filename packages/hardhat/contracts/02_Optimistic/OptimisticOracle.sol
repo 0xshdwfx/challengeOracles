@@ -236,13 +236,16 @@ contract OptimisticOracle {
         if (assertion.disputer != address(0)) revert ProposalDisputed();
 
         // validate to ensure endTime has not passed
-        if (assertion.endTime > block.timestamp + DISPUTE_WINDOW) revert InvalidTime();
+        if (block.timestamp > assertion.endTime) revert InvalidTime();
 
         // ensure correct bond amount
         if (msg.value != assertion.bond) revert InvalidValue();
 
         // record address of the disputer
         assertion.disputer = msg.sender;
+
+        // emit event
+        emit OutcomeDisputed(assertionId, msg.sender);
     }
 
     /**
