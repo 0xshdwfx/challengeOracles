@@ -265,7 +265,7 @@ contract OptimisticOracle {
         if (assertion.disputer != address(0)) revert ProposalDisputed();
 
         // ensure current time is after the dispute endTime
-        if (block.timestamp < assertion.endTime + DISPUTE_WINDOW) revert InvalidTime();
+        if (block.timestamp <= assertion.endTime) revert InvalidTime();
 
         // ensure reward has not been claimed
         if (assertion.claimed == true) revert AlreadyClaimed();
@@ -282,6 +282,9 @@ contract OptimisticOracle {
         uint256 totalAmount = assertion.reward + assertion.bond;
         (bool success,) = payable(assertion.proposer).call{value: totalAmount}("");
         if (!success) revert TransferFailed();
+
+        // emit event
+        emit RewardClaimed(assertionId, assertion.proposer, totalAmount);
     }
 
     /**
