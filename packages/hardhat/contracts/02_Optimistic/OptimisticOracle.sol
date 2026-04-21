@@ -234,6 +234,9 @@ contract OptimisticOracle {
         if (assertion.proposer == address(0)) revert NotProposedAssertion();
         // check if proposal has not been disputed yet
         if (assertion.disputer != address(0)) revert ProposalDisputed();
+
+        // validate to ensure endTime has not passed
+        if (assertion.endTime > block.timestamp + DISPUTE_WINDOW) revert InvalidTime();
     }
 
     /**
