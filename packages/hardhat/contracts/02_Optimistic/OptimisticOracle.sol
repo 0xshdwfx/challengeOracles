@@ -226,7 +226,13 @@ contract OptimisticOracle {
      *      and must be within the dispute window after proposal.
      * @param assertionId The unique identifier of the assertion to dispute
      */
-    function disputeOutcome(uint256 assertionId) external payable {}
+    function disputeOutcome(uint256 assertionId) external payable {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // check proposal exists
+        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+    }
 
     /**
      * @notice Claims reward for undisputed assertions after dispute window expires
