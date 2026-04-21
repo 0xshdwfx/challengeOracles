@@ -215,6 +215,9 @@ contract OptimisticOracle {
 
         // set endTime
         assertion.endTime = block.timestamp + DISPUTE_WINDOW;
+
+        // emit event
+        emit OutcomeProposed(assertionId, msg.sender, outcome);
     }
 
     /**
