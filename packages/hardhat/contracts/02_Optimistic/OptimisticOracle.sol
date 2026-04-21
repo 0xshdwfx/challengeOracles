@@ -270,6 +270,13 @@ contract OptimisticOracle {
         // ensure reward has not been claimed
         if (assertion.claimed == true) revert AlreadyClaimed();
 
+        // mark as claimed
+        assertion.claimed = true;
+        // set resolvedOutcome to the proposed outcome
+        assertion.resolvedOutcome = assertion.proposedOutcome;
+        // set the winner to the proposer
+        assertion.winner = assertion.proposer;
+
         // // transfer reward to proposer
         // (bool rewardSuccess,) = payable(assertion.proposer).call{value: assertion.reward}("");
         // if (!rewardSuccess) revert TransferFailed();
