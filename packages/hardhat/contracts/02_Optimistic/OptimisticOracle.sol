@@ -269,6 +269,19 @@ contract OptimisticOracle {
 
         // ensure reward has not been claimed
         if (assertion.claimed == true) revert AlreadyClaimed();
+
+        // // transfer reward to proposer
+        // (bool rewardSuccess,) = payable(assertion.proposer).call{value: assertion.reward}("");
+        // if (!rewardSuccess) revert TransferFailed();
+
+        // // transfer proposer bond back to proposer
+        // (bool bondSuccess,) = payable(assertion.proposer).call{value: assertion.bond}("");
+        // if (!bondSuccess) revert TransferFailed();
+
+        // transfer both reward and bond in one transfer - more efficient
+        uint256 totalAmount = assertion.reward + assertion.bond;
+        (bool success,) = payable(assertion.proposer).call{value: totalAmount}("");
+        if (!success) revert TransferFailed();
     }
 
     /**
