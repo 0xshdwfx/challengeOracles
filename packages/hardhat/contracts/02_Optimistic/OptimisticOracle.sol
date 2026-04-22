@@ -315,6 +315,9 @@ contract OptimisticOracle {
 
         // ensure reward has not already been claimed
         if (assertion.claimed) revert AlreadyClaimed();
+
+        // set claimed to true
+        assertion.claimed = true;
     }
 
     /**
