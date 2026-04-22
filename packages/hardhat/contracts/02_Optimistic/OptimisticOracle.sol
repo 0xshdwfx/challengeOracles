@@ -380,6 +380,9 @@ contract OptimisticOracle {
 
         // ensure winner has not already been set
         if (assertion.winner != address(0)) revert AlreadySettled();
+
+        // set resolvedOutcome
+        assertion.resolvedOutcome = true;
     }
 
     /**
