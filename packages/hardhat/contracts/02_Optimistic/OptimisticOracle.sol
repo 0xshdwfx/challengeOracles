@@ -312,6 +312,9 @@ contract OptimisticOracle {
 
         // winner must already have been set
         if (assertion.winner == address(0)) revert AwaitingDecider();
+
+        // ensure reward has not already been claimed
+        if (assertion.claimed) revert AlreadyClaimed();
     }
 
     /**
