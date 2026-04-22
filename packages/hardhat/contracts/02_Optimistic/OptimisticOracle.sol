@@ -368,7 +368,19 @@ contract OptimisticOracle {
      * @param assertionId The unique identifier of the disputed assertion to settle
      * @param resolvedOutcome The decider's determination of the true outcome
      */
-    function settleAssertion(uint256 assertionId, bool resolvedOutcome) external onlyDecider {}
+    function settleAssertion(uint256 assertionId, bool resolvedOutcome) external onlyDecider {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // ensure assertion has been proposed
+        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+
+        // ensure assertion has been disputed
+        if (assertion.disputer == address(0)) revert NotDisputedAssertion();
+
+        // ensure winner has not already been set
+        if (assertion.winner != address(0)) revert AlreadySettled();
+    }
 
     /**
      * @notice Returns the current state of an assertion based on its lifecycle stage
