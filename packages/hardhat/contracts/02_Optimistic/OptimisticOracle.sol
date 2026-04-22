@@ -309,6 +309,9 @@ contract OptimisticOracle {
 
         // dispute must exist
         if (assertion.disputer != address(0)) revert NotDisputedAssertion();
+
+        // winner must already have been set
+        if (assertion.winner == address(0)) revert AwaitingDecider();
     }
 
     /**
