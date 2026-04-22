@@ -347,6 +347,12 @@ contract OptimisticOracle {
 
         // ensure time is after assertion endTime
         if (block.timestamp < assertion.endTime) revert InvalidTime();
+
+        // ensure reward has not already been claimed
+        if (assertion.claimed) revert AlreadyClaimed();
+
+        // set claimed to true
+        assertion.claimed = true;
     }
 
     /**
