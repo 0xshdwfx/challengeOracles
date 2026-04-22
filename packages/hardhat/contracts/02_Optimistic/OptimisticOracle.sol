@@ -382,7 +382,14 @@ contract OptimisticOracle {
         if (assertion.winner != address(0)) revert AlreadySettled();
 
         // set resolvedOutcome
-        assertion.resolvedOutcome = true;
+        assertion.resolvedOutcome = resolvedOutcome;
+
+        // set winner to either proposer or disputer
+        assertion.winner =
+            assertion.proposedOutcome == assertion.resolvedOutcome ? assertion.proposer : assertion.disputer;
+
+        // emit event
+        emit AssertionSettled(assertionId, resolvedOutcome, assertion.winner);
     }
 
     /**
