@@ -308,7 +308,7 @@ contract OptimisticOracle {
         if (assertion.proposer == address(0)) revert NotProposedAssertion();
 
         // dispute must exist
-        if (assertion.disputer != address(0)) revert NotDisputedAssertion();
+        if (assertion.disputer == address(0)) revert NotDisputedAssertion();
 
         // winner must already have been set
         if (assertion.winner == address(0)) revert AwaitingDecider();
@@ -318,6 +318,10 @@ contract OptimisticOracle {
 
         // set claimed to true
         assertion.claimed = true;
+
+        // transfer loser's bond to the decider
+        (bool deciderSuccess,) = payable(decider).call{value: assertion.bond}("");
+        if (!deciderSuccess) revert TransferFailed();
 
         // transfer reward and bond to the winner
         uint256 totalAmount = assertion.reward + assertion.bond;
