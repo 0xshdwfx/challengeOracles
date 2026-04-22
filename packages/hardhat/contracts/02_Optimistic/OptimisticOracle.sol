@@ -338,7 +338,16 @@ contract OptimisticOracle {
      *      Can only be called after assertion deadline has passed without any proposals.
      * @param assertionId The unique identifier of the expired assertion to claim refund for
      */
-    function claimRefund(uint256 assertionId) external {}
+    function claimRefund(uint256 assertionId) external {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // check proposal exists
+        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+
+        // ensure time is after assertion endTime
+        if (block.timestamp < assertion.endTime) revert InvalidTime();
+    }
 
     /**
      * @notice Resolves disputed assertions by determining the correct outcome (only decider)
