@@ -431,5 +431,14 @@ contract OptimisticOracle {
      * @param assertionId The unique identifier of the assertion to get resolution for
      * @return The final boolean outcome of the assertion
      */
-    function getResolution(uint256 assertionId) external view returns (bool) {}
+    function getResolution(uint256 assertionId) external view returns (bool) {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // revert if assertion does not exist
+        if (assertion.asserter == address(0)) revert AssertionNotFound();
+
+        // revert if no proposal was ever made
+        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+    }
 }
