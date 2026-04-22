@@ -398,7 +398,31 @@ contract OptimisticOracle {
      * @param assertionId The unique identifier of the assertion to check state for
      * @return The current State enum value representing the assertion's status
      */
-    function getState(uint256 assertionId) external view returns (State) {}
+    function getState(uint256 assertionId) external view returns (State) {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // no assertion
+        if (assertion.asserter == address(0)) return State.Invalid;
+
+        // if there is a winner, it is settled
+        if (assertion.winner != address(0)) return State.Settled;
+
+        // if there is a dispute, it is disputed
+        if (assertion.disputer != address(0)) return State.Disputed;
+
+        // if not proposal yet, check if deadline has passed
+        if (assertion.proposer == address(0)) {
+            if (block.timestamp > assertion.endTime) return State.Expired;
+            return State.Asserted;
+        }
+
+        // If no dispute and deadline passed, it's settled (can be claimed)
+        if (block.timestamp > assertion.endTime) return State.Settled;
+
+        // other it is proposed
+        return State.Proposed;
+    }
 
     /**
      * @notice Returns the final resolved outcome of a settled assertion
