@@ -318,6 +318,11 @@ contract OptimisticOracle {
 
         // set claimed to true
         assertion.claimed = true;
+
+        // transfer reward and bond to the winner
+        uint256 totalAmount = assertion.reward + assertion.bond;
+        (bool success,) = payable(assertion.winner).call{value: totalAmount}("");
+        if (!success) revert TransferFailed();
     }
 
     /**
