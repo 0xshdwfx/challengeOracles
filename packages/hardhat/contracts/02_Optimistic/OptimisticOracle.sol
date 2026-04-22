@@ -442,19 +442,12 @@ contract OptimisticOracle {
         if (assertion.proposer == address(0)) revert NotProposedAssertion();
 
         // check to see if anyone disputed and the dispute window has ended
-        // check if anyone disputed
-        if (assertion.disputer != address(0)) {
-            // Someone disputed - check if dispute window has ended
-            if (block.timestamp <= assertion.endTime + DISPUTE_WINDOW) {
-                revert InvalidTime();
-            }
-            return assertion.resolvedOutcome;
-        } else {
-            // No one disputed - check if assertion window has ended
-            if (block.timestamp <= assertion.endTime + DISPUTE_WINDOW) {
-                revert InvalidTime();
-            }
+        if (assertion.disputer == address(0)) {
+            if (block.timestamp <= assertion.endTime) revert InvalidTime();
             return assertion.proposedOutcome;
+        } else {
+            if (assertion.winner == address(0)) revert AwaitingDecider();
+            return assertion.resolvedOutcome;
         }
     }
 }
