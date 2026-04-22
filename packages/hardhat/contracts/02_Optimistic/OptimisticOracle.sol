@@ -300,7 +300,16 @@ contract OptimisticOracle {
      *      Can only be called after decider has settled the dispute.
      * @param assertionId The unique identifier of the disputed assertion to claim rewards for
      */
-    function claimDisputedReward(uint256 assertionId) external {}
+    function claimDisputedReward(uint256 assertionId) external {
+        // storage reference for EventAssertion struct
+        EventAssertion storage assertion = assertions[assertionId];
+
+        // check proposal exists
+        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+
+        // dispute must exist
+        if (assertion.disputer != address(0)) revert NotDisputedAssertion();
+    }
 
     /**
      * @notice Claims refund for assertions that receive no proposals before deadline
