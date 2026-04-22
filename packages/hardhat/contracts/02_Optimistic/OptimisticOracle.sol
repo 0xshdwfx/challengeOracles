@@ -442,11 +442,17 @@ contract OptimisticOracle {
         if (assertion.proposer == address(0)) revert NotProposedAssertion();
 
         // check to see if anyone disputed and the dispute window has ended
+        // no one disputed
         if (assertion.disputer == address(0)) {
+            // wait until the assertion window closes
             if (block.timestamp <= assertion.endTime) revert InvalidTime();
+            // return what the proposer claimed
             return assertion.proposedOutcome;
         } else {
+            // someone disputed
+            // wait for the decider to decide who won
             if (assertion.winner == address(0)) revert AwaitingDecider();
+            // return what the decider determined
             return assertion.resolvedOutcome;
         }
     }
