@@ -342,17 +342,24 @@ contract OptimisticOracle {
         // storage reference for EventAssertion struct
         EventAssertion storage assertion = assertions[assertionId];
 
-        // check proposal exists
-        if (assertion.proposer == address(0)) revert NotProposedAssertion();
+        // check if proposer exists to prevent duplicate proposals
+        if (assertion.proposer != address(0)) revert AssertionProposed();
 
         // ensure time is after assertion endTime
-        if (block.timestamp < assertion.endTime) revert InvalidTime();
+        if (block.timestamp <= assertion.endTime) revert InvalidTime();
 
         // ensure reward has not already been claimed
         if (assertion.claimed) revert AlreadyClaimed();
 
         // set claimed to true
         assertion.claimed = true;
+
+        // refund reward to the asserter
+        (bool success,) = payable(assertion.asserter).call{value: assertion.reward}("");
+        if (!success) revert TransferFailed();
+
+        // emit event
+        emit RefundClaimed(assertionId, assertion.asserter, assertion.reward);
     }
 
     /**
